@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fornecedor", "tabela", "vigencia_inicio", "condicoes", "itens", "correcoes"],
+  "properties": {
+    "fornecedor": {"type": "string"},
+    "tabela": {"type": "string"},
+    "vigencia_inicio": {"type": "string"},
+    "condicoes": {"type": "array", "items": {"type": "string"}},
+    "itens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pagina", "codigo", "produto", "configuracao", "acabamento", "medidas",
+                     "situacao", "preco", "preco_riscado", "valido_ate"],
+        "properties": {
+          "pagina": {"type": "integer"},
+          "codigo": {"type": "string"},
+          "produto": {"type": "string"},
+          "configuracao": {"type": ["string", "null"]},
+          "acabamento": {"type": "string"},
+          "medidas": {"type": ["string", "null"]},
+          "situacao": {"type": "string", "enum": ["preco", "nao_oferecido", "sob_consulta"]},
+          "preco": {"type": ["string", "null"]},
+          "preco_riscado": {"type": ["string", "null"]},
+          "valido_ate": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "correcoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pagina", "tipo", "codigo", "acabamento", "preco", "data", "texto"],
+        "properties": {
+          "pagina": {"type": "integer"},
+          "tipo": {"type": "string", "enum": ["preco_corrigido", "fim_de_linha", "preco_futuro", "outro"]},
+          "codigo": {"type": "string"},
+          "acabamento": {"type": ["string", "null"]},
+          "preco": {"type": ["string", "null"]},
+          "data": {"type": ["string", "null"]},
+          "texto": {"type": "string"}
+        }
+      }
+    }
+  }
+}
